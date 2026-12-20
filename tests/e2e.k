@@ -11,5 +11,8 @@ fn main() {
     let none = distributed_placement::choose_host(caps[..], zns[..], 3, 9, 1);
     assert(!none.ok && none.rc == 2);
     assert(distributed_placement::placement_diagnostic(none.rc) == "no host satisfies capacity and anti-affinity zone constraints");
+    // edge coverage
+    let inv = distributed_placement::choose_host(caps[..], zns[..], 0, 5, 1);
+    assert(!inv.ok && inv.rc == 1 && distributed_placement::placement_diagnostic(inv.rc) == "invalid host list or capacity requirement");
     print("E2E OK");
 }

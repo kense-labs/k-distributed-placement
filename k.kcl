@@ -1,6 +1,6 @@
 package {
     name = "distributed_placement"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0799 K 节点放置约束 (数据与存储 / 分布式协调)"
