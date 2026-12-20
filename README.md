@@ -1,6 +1,6 @@
 # k-distributed-placement
 
-K0799 · 节点放置约束 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0799 · 节点放置约束 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 反亲和与容量约束节点放置调度器，筛选满足需求容量且不与禁止故障域冲突的主机，优先选取剩余容量最大者。
 
@@ -11,7 +11,7 @@ K0799 · 节点放置约束 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import distributed_placement;`：
 
 ```sh
-k add kense-labs/k-distributed-placement --version "^0.1.0"
+k add kense-labs/k-distributed-placement --version "^0.1.1"
 k lock
 k audit
 ```
