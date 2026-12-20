@@ -1,7 +1,7 @@
 namespace distributed_placement;
 
 import std;
-import .internal.core;
+import .internal.distributed_placement_core;
 
 struct Placement {
     ok:       bool = false,
@@ -17,7 +17,7 @@ fn placement_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn choose_host(free_cap: const i64[:], zones: const i64[:], n: i64, need: i64, forbid_zone: i64) -> Placement {
-    if n <= 0 || n > free_cap.len || n > zones.len || !core::valid_need(need) {
+    if n <= 0 || n > free_cap.len || n > zones.len || !distributed_placement_core::valid_need(need) {
         return Placement { ok: false, rc: 1, host_idx: -1, rem_cap: 0 };
     }
     var best_i: i64 = -1;

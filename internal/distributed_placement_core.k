@@ -1,4 +1,4 @@
-namespace core;
+namespace distributed_placement_core;
 
 import std;
 
