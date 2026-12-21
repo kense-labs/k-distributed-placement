@@ -10,13 +10,13 @@ struct Placement {
     rem_cap:  i64  = 0,
 }
 
-fn placement_diagnostic(rc: i64) -> const u8[:] {
+inline fn placement_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid host list or capacity requirement"; }
     return "no host satisfies capacity and anti-affinity zone constraints";
 }
 
-fn choose_host(free_cap: const i64[:], zones: const i64[:], n: i64, need: i64, forbid_zone: i64) -> Placement {
+inline fn choose_host(free_cap: const i64[:], zones: const i64[:], n: i64, need: i64, forbid_zone: i64) -> Placement {
     if n <= 0 || n > free_cap.len || n > zones.len || !distributed_placement_core::valid_need(need) {
         return Placement { ok: false, rc: 1, host_idx: -1, rem_cap: 0 };
     }
